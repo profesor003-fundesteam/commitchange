@@ -55,3 +55,43 @@ Hébrail, G. y Berard, A. (2006). *Individual Household Electric Power Consumpti
 
 ## Equipo
 Commint4Change, Panamá. Datos: Hébrail y Berard, UCI Machine Learning Repository (vivienda en Sceaux, Francia).
+
+## Interfaz web de WattWise
+
+WattWise cuenta con una interfaz web desarrollada con
+Streamlit, que permite visualizar y analizar el consumo
+eléctrico de una vivienda.
+
+La aplicación incluye las siguientes secciones:
+
+- Mi resumen: estadísticas y gráficas de consumo.
+- Mis datos: carga y consulta de archivos CSV.
+- Mi tarifa: estimación de costos eléctricos.
+- Witts: asistente de inteligencia artificial con Gemini.
+
+### Ejecutar la interfaz
+
+Desde la carpeta principal del repositorio:
+
+```bash
+pip install -r ui/streamlit/requirements.txt
+streamlit run ui/streamlit/app.py
+```
+
+El código de la aplicación está disponible en `ui/streamlit/`.
+
+## Viviendas analizadas
+
+El proyecto utiliza tres conjuntos de datos reales:
+
+| Vivienda | Período | Registros |
+|---|---|---:|
+| Francia | Mayo de 2007 | 44,640 |
+| Alemania Residential 2 | Mayo de 2015 | 2,976 |
+| Alemania Residential 5 | Enero de 2017 | 2,976 |
+
+Las viviendas permiten evaluar el análisis con diferentes
+frecuencias de medición y categorías de consumo.
+La integración completa de los tres casos en la interfaz
+se encuentra en desarrollo.
+

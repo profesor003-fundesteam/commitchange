@@ -80,6 +80,72 @@ streamlit run ui/streamlit/app.py
 
 El código de la aplicación está disponible en `ui/streamlit/`.
 
+### Formato de los archivos CSV
+
+En la sección **Mis datos** es posible importar archivos CSV con datos de
+consumo eléctrico. Los archivos deben estar codificados en UTF-8 y pueden
+contener registros diarios o registros con fecha y hora.
+
+Ejemplo de registros diarios:
+
+```csv
+fecha,consumo_kwh
+2026-12-01,8.5
+2026-12-02,7.8
+2026-12-03,9.2
+```
+
+Ejemplo de registros con fecha y hora:
+
+```csv
+timestamp,energy_kwh
+2026-12-01 08:00:00,0.32
+2026-12-01 09:00:00,0.27
+2026-12-01 10:00:00,0.41
+```
+
+Cada valor debe representar la energía consumida durante el intervalo
+correspondiente, expresada en **kWh**. No se deben introducir valores de
+potencia en kW ni lecturas acumuladas del medidor como si fueran consumo
+por intervalo.
+
+No se pueden mezclar registros diarios y registros con hora en un mismo
+conjunto. También es responsabilidad de quien prepara los datos comprobar
+que los intervalos no se superpongan.
+
+### Uso de Witts
+
+Para consultar a Witts, abre la sección **Conexión con Gemini** dentro de
+la aplicación e introduce una clave válida de la API de Gemini. También
+puedes configurar la clave mediante las variables de entorno
+`GEMINI_API_KEY` o `GOOGLE_API_KEY`.
+
+Al enviar una consulta, se comparten con Gemini la pregunta, la conversación
+reciente y un resumen del conjunto seleccionado, que puede incluir hasta
+45 días de consumo diario. El archivo CSV completo no se envía.
+
+La clave no debe incluirse en el código ni subirse al repositorio. Las
+funciones de análisis y visualización pueden utilizarse sin Gemini.
+
+### Almacenamiento de los datos
+
+Por defecto, la aplicación guarda los datos en una base SQLite en el equipo
+que ejecuta Streamlit. Si se publica en un servidor, las sesiones que usen
+el modo predeterminado compartirán esa base.
+
+Para una demostración con datos temporales separados por sesión, configura
+la variable `WATTWISE_MODO_DATOS` como `sesion` antes de iniciar la
+aplicación. Por ejemplo, desde PowerShell y desde la carpeta principal del
+repositorio:
+
+```powershell
+$env:WATTWISE_MODO_DATOS = "sesion"
+streamlit run ui/streamlit/app.py
+```
+
+En este modo, los datos pueden perderse al terminar o reiniciar la sesión.
+Para conservarlos, utiliza la opción de descarga CSV en **Mis datos**.
+
 ## Viviendas analizadas
 
 El proyecto utiliza tres conjuntos de datos reales:
